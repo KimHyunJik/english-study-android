@@ -1,0 +1,715 @@
+{
+  "id": "lesson-001",
+  "version": 1,
+  "title": "저 화났어요.",
+  "pattern": "I'm + 기분/상태",
+  "source": "사용자 첨부 1강 이미지 4장",
+  "answerNote": "첨부 힌트를 바탕으로 구성한 완성 문장 예시. 원문 정답 페이지는 미제공.",
+  "stages": [
+    {
+      "id": "basic",
+      "title": "기본 문장",
+      "items": [
+        {
+          "id": "s1-01",
+          "ko": "만족해요.",
+          "word": "satisfied",
+          "en": "I'm satisfied.",
+          "hints": [
+            {
+              "en": "satisfied",
+              "ko": "만족한"
+            }
+          ]
+        },
+        {
+          "id": "s1-02",
+          "ko": "한시름 놨어요.",
+          "word": "relieved",
+          "en": "I'm relieved.",
+          "hints": [
+            {
+              "en": "relieved",
+              "ko": "안도한, 한시름 놓은"
+            }
+          ]
+        },
+        {
+          "id": "s1-03",
+          "ko": "피곤해요.",
+          "word": "tired",
+          "en": "I'm tired.",
+          "hints": [
+            {
+              "en": "tired",
+              "ko": "피곤한"
+            }
+          ]
+        },
+        {
+          "id": "s1-04",
+          "ko": "지루해요.",
+          "word": "bored",
+          "en": "I'm bored.",
+          "hints": [
+            {
+              "en": "bored",
+              "ko": "지루해진"
+            }
+          ]
+        },
+        {
+          "id": "s1-05",
+          "ko": "실망했어요.",
+          "word": "disappointed",
+          "en": "I'm disappointed.",
+          "hints": [
+            {
+              "en": "disappointed",
+              "ko": "실망한"
+            }
+          ]
+        },
+        {
+          "id": "s1-06",
+          "ko": "답답해요.",
+          "word": "frustrated",
+          "en": "I'm frustrated.",
+          "hints": [
+            {
+              "en": "frustrated",
+              "ko": "(계획대로/마음대로 안 돼서) 답답한"
+            }
+          ]
+        }
+      ],
+      "instruction": "주어진 단어로 문장을 만들어 보세요.",
+      "sourceLabel": "기본 문장"
+    },
+    {
+      "id": "expand",
+      "title": "문장 확장",
+      "items": [
+        {
+          "id": "s2-01",
+          "ko": "제 인생에 만족해요.",
+          "word": "satisfied · with my life",
+          "parts": [
+            "satisfied",
+            "with my life"
+          ],
+          "en": "I'm satisfied with my life.",
+          "promptParts": [
+            "만족해요.",
+            "제 인생에."
+          ],
+          "hints": [
+            {
+              "en": "with my life",
+              "ko": "satisfied with ~: ~에 만족하는"
+            }
+          ]
+        },
+        {
+          "id": "s2-02",
+          "ko": "일단은 한시름 놨어요.",
+          "word": "relieved · for now",
+          "parts": [
+            "relieved",
+            "for now"
+          ],
+          "en": "I'm relieved for now.",
+          "promptParts": [
+            "한시름 놨어요.",
+            "일단은."
+          ],
+          "hints": [
+            {
+              "en": "for now",
+              "ko": "for now: 일단은, 우선은"
+            }
+          ]
+        },
+        {
+          "id": "s2-03",
+          "ko": "일 때문에 피곤해요.",
+          "word": "tired · from work",
+          "parts": [
+            "tired",
+            "from work"
+          ],
+          "en": "I'm tired from work.",
+          "promptParts": [
+            "피곤해요.",
+            "일 때문에."
+          ],
+          "hints": [
+            {
+              "en": "from work",
+              "ko": "tired from A: A가 원인이 되어 피곤한"
+            }
+          ]
+        },
+        {
+          "id": "s2-04",
+          "ko": "집에서는 지루해요.",
+          "word": "bored · at home",
+          "parts": [
+            "bored",
+            "at home"
+          ],
+          "en": "I'm bored at home.",
+          "promptParts": [
+            "지루해요.",
+            "집에서는."
+          ],
+          "hints": [
+            {
+              "en": "at home",
+              "ko": "at home: 집에서는, 집에 있으면"
+            }
+          ]
+        },
+        {
+          "id": "s2-05",
+          "ko": "저 자신한테 실망했어요.",
+          "word": "disappointed · in myself",
+          "parts": [
+            "disappointed",
+            "in myself"
+          ],
+          "en": "I'm disappointed in myself.",
+          "promptParts": [
+            "실망했어요.",
+            "저 자신한테."
+          ],
+          "hints": [
+            {
+              "en": "in myself",
+              "ko": "disappointed in ~: ~에 실망한"
+            }
+          ]
+        },
+        {
+          "id": "s2-06",
+          "ko": "이 상황이 답답해요.",
+          "word": "frustrated · with this situation",
+          "parts": [
+            "frustrated",
+            "with this situation"
+          ],
+          "en": "I'm frustrated with this situation.",
+          "promptParts": [
+            "답답해요.",
+            "이 상황이."
+          ],
+          "hints": [
+            {
+              "en": "with this situation",
+              "ko": "frustrated with ~: ~ 때문에 답답한"
+            }
+          ]
+        },
+        {
+          "id": "s2-07",
+          "ko": "엄마가 걱정돼요.",
+          "word": "worried · about my mom",
+          "parts": [
+            "worried",
+            "about my mom"
+          ],
+          "en": "I'm worried about my mom.",
+          "plus": true,
+          "promptParts": [
+            "걱정돼요.",
+            "엄마가."
+          ],
+          "hints": [
+            {
+              "en": "about my mom",
+              "ko": "worried about ~: ~이 걱정되는"
+            }
+          ]
+        },
+        {
+          "id": "s2-08",
+          "ko": "저 자신이 자랑스러워요.",
+          "word": "proud · of myself",
+          "parts": [
+            "proud",
+            "of myself"
+          ],
+          "en": "I'm proud of myself.",
+          "plus": true,
+          "promptParts": [
+            "자랑스러워요.",
+            "저 자신이."
+          ],
+          "hints": [
+            {
+              "en": "of myself",
+              "ko": "proud of ~: ~이 자랑스러운"
+            }
+          ]
+        }
+      ],
+      "instruction": "앞서 만든 문장에 추가 어구를 더해 문장을 늘려 보세요.",
+      "sourceLabel": "문장 확장"
+    },
+    {
+      "id": "apply",
+      "title": "응용 영작",
+      "items": [
+        {
+          "id": "s3-01",
+          "ko": "오늘 기분이 좋네요.",
+          "word": "happy · today",
+          "parts": [
+            "happy",
+            "today"
+          ],
+          "en": "I'm happy today.",
+          "hints": [
+            {
+              "en": "happy",
+              "ko": "기분 좋은, 행복한"
+            },
+            {
+              "en": "today",
+              "ko": "오늘"
+            }
+          ],
+          "promptParts": [
+            "기분이 좋네요.",
+            "오늘."
+          ]
+        },
+        {
+          "id": "s3-02",
+          "ko": "여행 때문에 너무 신나요.",
+          "word": "excited about · the trip",
+          "parts": [
+            "excited",
+            "about the trip"
+          ],
+          "en": "I'm excited about the trip.",
+          "hints": [
+            {
+              "en": "excited",
+              "ko": "너무 신나는"
+            },
+            {
+              "en": "excited about ~",
+              "ko": "~ 때문에 너무 신나는"
+            },
+            {
+              "en": "the trip",
+              "ko": "그 여행"
+            }
+          ],
+          "promptParts": [
+            "너무 신나요.",
+            "여행 때문에."
+          ]
+        },
+        {
+          "id": "s3-03",
+          "ko": "도와줘서 고마워요.",
+          "word": "grateful for · your help",
+          "parts": [
+            "grateful",
+            "for your help"
+          ],
+          "en": "I'm grateful for your help.",
+          "hints": [
+            {
+              "en": "grateful",
+              "ko": "고마운"
+            },
+            {
+              "en": "grateful for ~",
+              "ko": "~해서 / ~이 고마운"
+            },
+            {
+              "en": "your help",
+              "ko": "당신의 도움, 당신이 도와줘서"
+            }
+          ],
+          "promptParts": [
+            "고마워요.",
+            "도와줘서."
+          ]
+        },
+        {
+          "id": "s3-04",
+          "ko": "그 소식에 슬퍼요.",
+          "word": "sad about · the news",
+          "parts": [
+            "sad",
+            "about the news"
+          ],
+          "en": "I'm sad about the news.",
+          "hints": [
+            {
+              "en": "sad",
+              "ko": "슬픈"
+            },
+            {
+              "en": "sad about ~",
+              "ko": "~해서 / ~이 슬픈"
+            },
+            {
+              "en": "the news",
+              "ko": "그 소식"
+            }
+          ],
+          "promptParts": [
+            "슬퍼요.",
+            "그 소식에."
+          ]
+        },
+        {
+          "id": "s3-05",
+          "ko": "당신 때문에 속상해요.",
+          "word": "upset with · you",
+          "parts": [
+            "upset",
+            "with you"
+          ],
+          "en": "I'm upset with you.",
+          "hints": [
+            {
+              "en": "upset",
+              "ko": "속상한"
+            },
+            {
+              "en": "upset with ~",
+              "ko": "~ 때문에 속상한"
+            },
+            {
+              "en": "you",
+              "ko": "당신"
+            }
+          ],
+          "promptParts": [
+            "속상해요.",
+            "당신 때문에."
+          ]
+        },
+        {
+          "id": "s3-06",
+          "ko": "결과가 불안해요.",
+          "word": "anxious about · the result",
+          "parts": [
+            "anxious",
+            "about the result"
+          ],
+          "en": "I'm anxious about the result.",
+          "hints": [
+            {
+              "en": "anxious",
+              "ko": "불안한"
+            },
+            {
+              "en": "anxious about ~",
+              "ko": "~가 불안한"
+            },
+            {
+              "en": "the result",
+              "ko": "그 결과"
+            }
+          ],
+          "promptParts": [
+            "불안해요.",
+            "결과가."
+          ]
+        },
+        {
+          "id": "s3-07",
+          "ko": "여행 끝나고 완전히 지쳤어요.",
+          "word": "exhausted · after the trip",
+          "parts": [
+            "exhausted",
+            "after the trip"
+          ],
+          "en": "I'm exhausted after the trip.",
+          "hints": [
+            {
+              "en": "exhausted",
+              "ko": "완전히 지친"
+            },
+            {
+              "en": "after ~",
+              "ko": "~ 끝나고, ~ 이후에"
+            },
+            {
+              "en": "the trip",
+              "ko": "그 여행"
+            }
+          ],
+          "promptParts": [
+            "완전히 지쳤어요.",
+            "여행 끝나고."
+          ]
+        },
+        {
+          "id": "s3-08",
+          "ko": "뭘 해야 할지 헷갈려요.",
+          "word": "confused about · what to do",
+          "parts": [
+            "confused",
+            "about what to do"
+          ],
+          "en": "I'm confused about what to do.",
+          "hints": [
+            {
+              "en": "confused",
+              "ko": "헷갈리는"
+            },
+            {
+              "en": "confused about ~",
+              "ko": "~이 헷갈리는"
+            },
+            {
+              "en": "what to do",
+              "ko": "뭘 할지 (what to wear: 뭘 입을지 / what to read: 뭘 읽을지)"
+            }
+          ],
+          "promptParts": [
+            "헷갈려요.",
+            "뭘 해야 할지."
+          ]
+        },
+        {
+          "id": "s3-09",
+          "ko": "내 행동이 부끄러워요.",
+          "word": "ashamed of · my behavior",
+          "parts": [
+            "ashamed",
+            "of my behavior"
+          ],
+          "en": "I'm ashamed of my behavior.",
+          "hints": [
+            {
+              "en": "ashamed",
+              "ko": "(도덕적인 면에서) 부끄러운"
+            },
+            {
+              "en": "ashamed of ~",
+              "ko": "~이 부끄러운"
+            },
+            {
+              "en": "my behavior",
+              "ko": "내 행동"
+            }
+          ],
+          "promptParts": [
+            "부끄러워요.",
+            "내 행동이."
+          ]
+        },
+        {
+          "id": "s3-10",
+          "ko": "발표 전에는 긴장돼요.",
+          "word": "nervous · before the presentation",
+          "parts": [
+            "nervous",
+            "before the presentation"
+          ],
+          "en": "I'm nervous before the presentation.",
+          "hints": [
+            {
+              "en": "nervous",
+              "ko": "긴장된"
+            },
+            {
+              "en": "before ~",
+              "ko": "~ 전에"
+            },
+            {
+              "en": "the presentation",
+              "ko": "그 발표"
+            }
+          ],
+          "promptParts": [
+            "긴장돼요.",
+            "발표 전에는."
+          ]
+        },
+        {
+          "id": "s3-11",
+          "ko": "네 노력에 감명받았어.",
+          "word": "impressed by · your effort",
+          "parts": [
+            "impressed",
+            "by your effort"
+          ],
+          "en": "I'm impressed by your effort.",
+          "hints": [
+            {
+              "en": "impressed",
+              "ko": "감명받은"
+            },
+            {
+              "en": "impressed by ~",
+              "ko": "~에 감명받은"
+            },
+            {
+              "en": "your effort",
+              "ko": "너의 노력"
+            }
+          ],
+          "promptParts": [
+            "감명받았어.",
+            "네 노력에."
+          ]
+        },
+        {
+          "id": "s3-12",
+          "ko": "네 말에 감동받았어.",
+          "word": "touched by · your words",
+          "parts": [
+            "touched",
+            "by your words"
+          ],
+          "en": "I'm touched by your words.",
+          "hints": [
+            {
+              "en": "touched",
+              "ko": "감동받은"
+            },
+            {
+              "en": "touched by ~",
+              "ko": "~에 감동받은"
+            },
+            {
+              "en": "your words",
+              "ko": "네가 한 말들"
+            }
+          ],
+          "promptParts": [
+            "감동받았어.",
+            "네 말에."
+          ]
+        },
+        {
+          "id": "s3-13",
+          "ko": "널 만나서 반갑다.",
+          "word": "glad to · see you",
+          "parts": [
+            "glad",
+            "to see you"
+          ],
+          "en": "I'm glad to see you.",
+          "hints": [
+            {
+              "en": "glad",
+              "ko": "반가운"
+            },
+            {
+              "en": "glad to + 동사원형",
+              "ko": "~해서 반가운"
+            },
+            {
+              "en": "see you",
+              "ko": "너를 만나다"
+            }
+          ],
+          "promptParts": [
+            "반갑다.",
+            "널 만나서."
+          ]
+        },
+        {
+          "id": "s3-14",
+          "ko": "나 자신에게 화가 나요.",
+          "word": "angry at · myself",
+          "parts": [
+            "angry",
+            "at myself"
+          ],
+          "en": "I'm angry at myself.",
+          "hints": [
+            {
+              "en": "angry",
+              "ko": "화난"
+            },
+            {
+              "en": "angry at ~",
+              "ko": "~에게 화난"
+            },
+            {
+              "en": "myself",
+              "ko": "나 자신"
+            }
+          ],
+          "promptParts": [
+            "화가 나요.",
+            "나 자신에게."
+          ]
+        },
+        {
+          "id": "s3-15",
+          "ko": "일 때문에 스트레스 받아요.",
+          "word": "stressed out about · work",
+          "parts": [
+            "stressed out",
+            "about work"
+          ],
+          "en": "I'm stressed out about work.",
+          "hints": [
+            {
+              "en": "stressed out",
+              "ko": "스트레스를 받는"
+            },
+            {
+              "en": "stressed out about ~",
+              "ko": "~ 때문에 스트레스를 받는"
+            },
+            {
+              "en": "work",
+              "ko": "일"
+            }
+          ],
+          "promptParts": [
+            "스트레스 받아요.",
+            "일 때문에."
+          ]
+        },
+        {
+          "id": "s3-16",
+          "ko": "공부하느라 번아웃이 왔어요.",
+          "word": "burned out from · studying",
+          "parts": [
+            "burned out",
+            "from studying"
+          ],
+          "en": "I'm burned out from studying.",
+          "hints": [
+            {
+              "en": "burned out",
+              "ko": "번아웃이 온"
+            },
+            {
+              "en": "burned out from ~",
+              "ko": "~ 때문에 번아웃이 온"
+            },
+            {
+              "en": "studying",
+              "ko": "공부 (공부하는 것)"
+            }
+          ],
+          "promptParts": [
+            "번아웃이 왔어요.",
+            "공부하느라."
+          ]
+        }
+      ],
+      "instruction": "힌트 표현을 보며 완전한 문장을 만들어 보세요.",
+      "sourceLabel": "응용 영작"
+    }
+  ],
+  "unit": "UNIT 1",
+  "patternExample": "I am/I'm (저는 ~한 상태에 있습니다) + angry (화난)",
+  "introduction": "현재의 내 기분과 상태를 표현하는 문장의 기본 뼈대는 I am, 줄여서 I'm입니다. 보통 일반 영어책에서는 [I(나는) am(입니다)]라고 설명하는데, 정확히는 [I(나는) am(~한 상태에 있습니다)]로 알아두시면 좋아요. I'm 뒤에 감정과 상태를 나타내는 표현만 넣으면 OK. 우리말로 할 때는 ‘나는/저는/내가/제가’를 빼고 말하는 게 자연스럽지만, 이 책에서 연습하는 기본 문장에서는 주어 I를 넣어 말하세요."
+}

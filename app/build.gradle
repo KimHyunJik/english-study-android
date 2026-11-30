@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+
+def appVersion = new Properties()
+rootProject.file('version.properties').withInputStream { appVersion.load(it) }
+def signing = new Properties()
+def signingFile = rootProject.file('signing.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+def secretValue = { String key -> System.getenv(key) ?: signing.getProperty(key) }
+
+android {
+    namespace 'io.github.kimhyunjik.englishstudy'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'io.github.kimhyunjik.englishstudy'
+        minSdk 26
+        targetSdk 36
+        versionCode appVersion.getProperty('versionCode').toInteger()
+        versionName appVersion.getProperty('versionName')
+        buildConfigField 'String', 'UPDATE_REPOSITORY', '"KimHyunJik/english-study-android"'
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+    }
+    signingConfigs {
+        release {
+            if (secretValue('KEYSTORE_PATH')) {
+                storeFile rootProject.file(secretValue('KEYSTORE_PATH'))
+                storePassword secretValue('KEYSTORE_PASSWORD')
+                keyAlias secretValue('KEY_ALIAS')
+                keyPassword secretValue('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError true }
+}
+
+tasks.register('prepareLessons', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/prepare-assets.mjs'
+    inputs.dir(rootProject.file('content'))
+    inputs.dir(rootProject.file('web'))
+    inputs.file(rootProject.file('scripts/prepare-assets.mjs'))
+    outputs.dir(file('src/main/assets'))
+}
+tasks.named('preBuild').configure { dependsOn 'prepareLessons' }
+
+tasks.register('requireReleaseSigning') {
+    doLast {
+        ['KEYSTORE_PATH','KEYSTORE_PASSWORD','KEY_ALIAS','KEY_PASSWORD'].each {
+            if (!secretValue(it)) throw new GradleException("Missing release signing setting: ${it}")
+        }
+    }
+}
+tasks.matching { it.name == 'validateSigningRelease' }.configureEach { dependsOn 'requireReleaseSigning' }

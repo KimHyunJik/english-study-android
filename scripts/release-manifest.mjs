@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const properties=fs.readFileSync('version.properties','utf8');
+const versionCode=Number(properties.match(/^versionCode=(\d+)$/m)?.[1]);
+const versionName=properties.match(/^versionName=(.+)$/m)?.[1].trim();
+if(!Number.isInteger(versionCode)||versionCode<1||!/^\d+\.\d+\.\d+$/.test(versionName||''))throw Error('Invalid version');
+const repository=process.env.GITHUB_REPOSITORY||'KimHyunJik/english-study-android';
+if(repository!=='KimHyunJik/english-study-android')throw Error('Update repository does not match app');
+fs.mkdirSync('dist',{recursive:true});
+const apk=fs.readFileSync('app/build/outputs/apk/release/app-release.apk');
+const sha256=crypto.createHash('sha256').update(apk).digest('hex');
+fs.writeFileSync('dist/english-study.apk',apk);
+fs.writeFileSync('dist/SHA256SUMS.txt',`${sha256}  english-study.apk\n`);
+fs.writeFileSync('dist/update.json',JSON.stringify({versionCode,versionName,apkUrl:`https://github.com/${repository}/releases/download/v${versionName}/english-study.apk`,sha256,notes:fs.readFileSync('RELEASE_NOTES.md','utf8').trim()},null,2)+'\n');
+console.log('Prepared signed APK and update metadata for v'+versionName);
