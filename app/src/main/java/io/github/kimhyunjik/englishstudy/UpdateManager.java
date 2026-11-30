@@ -33,10 +33,15 @@ final class UpdateManager {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean busy = new AtomicBoolean();
     private boolean pendingInstall;
+    private boolean installerOpened;
     private ProgressDialog progress;
-    UpdateManager(Activity activity) { this.activity = activity; }
+    UpdateManager(Activity activity) {
+        this.activity = activity;
+        pendingInstall=activity.getSharedPreferences("updates",0).getBoolean("pendingInstall",false);
+    }
     private void ui(Runnable action) { activity.runOnUiThread(() -> { if (!activity.isFinishing() && !activity.isDestroyed()) action.run(); }); }
     void check(boolean manual) {
+        if (!manual && (pendingInstall || installerOpened)) return;
         if (!busy.compareAndSet(false, true)) { if (manual) toast("업데이트 확인 또는 다운로드 중이에요."); return; }
         executor.execute(() -> {
             try {
@@ -105,6 +110,7 @@ final class UpdateManager {
                 File target=new File(activity.getCacheDir(),"update.apk");
                 if(target.exists()&&!target.delete())throw new Exception("Old update file busy");
                 if(!partial.renameTo(target))throw new Exception("Unable to save update");
+                activity.getSharedPreferences("updates",0).edit().putLong("downloadedVersion",version).apply();
                 ui(()->{dismiss();install();});
             } catch(Exception e) { partial.delete();ui(()->{dismiss();toast("업데이트 파일 검증 또는 다운로드에 실패했어요. 다시 시도해주세요.");}); }
             finally {busy.set(false);}
@@ -126,22 +132,31 @@ final class UpdateManager {
     private void install() {
         if(!activity.getPackageManager().canRequestPackageInstalls()){
             pendingInstall=true;
+            activity.getSharedPreferences("updates",0).edit().putBoolean("pendingInstall",true).apply();
             new AlertDialog.Builder(activity).setTitle("업데이트 설치 허용")
                     .setMessage("이 앱의 ‘알 수 없는 앱 설치’를 허용한 뒤 돌아오면 설치 화면을 열어요.")
-                    .setNegativeButton("취소",(d,w)->pendingInstall=false)
+                    .setNegativeButton("취소",(d,w)->clearPending())
                     .setPositiveButton("설정 열기",(d,w)->{
                         try{activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+activity.getPackageName())));}
-                        catch(Exception e){pendingInstall=false;toast("기기 설정에서 이 앱의 설치 권한을 허용해주세요.");}
+                        catch(Exception e){clearPending();toast("기기 설정에서 이 앱의 설치 권한을 허용해주세요.");}
                     }).show();return;
         }
-        pendingInstall=false;
+        clearPending();
+        installerOpened=true;
         Uri uri=Uri.parse("content://"+activity.getPackageName()+".updates/update.apk");
         Intent intent=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.setClipData(ClipData.newRawUri("update",uri));
         try{activity.startActivity(intent);}catch(Exception e){toast("이 기기에서 APK 설치 화면을 열 수 없어요.");}
     }
-    void resumeInstall(){if(pendingInstall&&activity.getPackageManager().canRequestPackageInstalls())install();}
+    private void clearPending(){pendingInstall=false;activity.getSharedPreferences("updates",0).edit().putBoolean("pendingInstall",false).apply();}
+    void resumeInstall(){
+        if(pendingInstall&&activity.getPackageManager().canRequestPackageInstalls()){
+            long expected=activity.getSharedPreferences("updates",0).getLong("downloadedVersion",0);
+            try{verifyPackage(new File(activity.getCacheDir(),"update.apk"),expected);install();}
+            catch(Exception e){clearPending();toast("업데이트 파일을 다시 받아주세요.");}
+        }
+    }
     private void toast(String message){ui(()->Toast.makeText(activity,message,Toast.LENGTH_LONG).show());}
     private void dismiss(){if(progress!=null){progress.dismiss();progress=null;}}
     void close(){executor.shutdownNow();dismiss();}
